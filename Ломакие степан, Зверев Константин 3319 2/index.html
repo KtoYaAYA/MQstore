@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MQstore — Магазин одежды</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Общие стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-color: #000;
+      --secondary-color: #333;
+      --accent-color: #ff4757;
+      --light-color: #f8f9fa;
+      --text-color: #333;
+      --white: #fff;
+    }
+    
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: var(--text-color);
+      line-height: 1.6;
+      background-color: var(--light-color);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 12px 24px;
+      text-decoration: none;
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+    }
+    
+    .btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+    
+    /* Шапка */
+    .header {
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+    
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    
+    .nav {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color 0.3s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .nav a:hover {
+      color: var(--primary-color);
+    }
+    
+    .icons {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .icons a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 18px;
+      transition: transform 0.3s;
+    }
+    
+    .icons a:hover {
+      transform: scale(1.2);
+      color: var(--primary-color);
+    }
+    
+    /* Главный баннер */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+    }
+    
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    /* Товары */
+    .products {
+      padding: 80px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2rem;
+      color: var(--text-color);
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    
+    .product {
+      background-color: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      position: relative;
+    }
+    
+    .product:hover {
+      transform: translateY(-10px);
+    }
+    
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    
+    .product h3 {
+      padding: 15px 15px 5px;
+      font-size: 1.1rem;
+      color: var(--text-color);
+    }
+    
+    .product p {
+      padding: 0 15px 15px;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+    
+    .product .btn {
+      margin: 0 15px 15px;
+      width: calc(100% - 30px);
+    }
+    
+    /* Категории */
+    .categories {
+      padding: 60px 0;
+      background-color: var(--white);
+    }
+    
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .category {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: var(--light-color);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .category:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+    
+    .category i {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    
+    .category h3 {
+      font-size: 1.2rem;
+    }
+    
+    /* О нас */
+    .about {
+      padding: 80px 0;
+      background-color: var(--light-color);
+    }
+    
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    
+    .about-text {
+      flex: 1;
+    }
+    
+    .about-image {
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    /* Контакты */
+    .contact {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .contact-item i {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+    }
+    
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .form-group label {
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: 'Roboto', sans-serif;
+    }
+    
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    /* Футер */
+    .footer {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 50px 0 20px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-column h3 {
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-column ul li a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-column ul li a:hover {
+      color: var(--white);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .social-links a {
+      color: var(--white);
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+    }
+    
+    .social-links a:hover {
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Страницы */
+    .page-header {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 60px 0;
+      text-align: center;
+    }
+    
+    .page-content {
+      padding: 80px 0;
+    }
+    
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .header .container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .hero-text h1 {
+        font-size: 2rem;
+        padding: 0 20px;
+      }
+      
+      .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+      
+      .products {
+        padding: 50px 0;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+      }
+      
+      .about-content {
+        flex-direction: column;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero {
+        height: 50vh;
+      }
+      
+      .hero-text h1 {
+        font-size: 1.5rem;
+      }
+      
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav {
+        gap: 10px;
+      }
+      
+      .nav a {
+        font-size: 14px;
+      }
+      
+      .icons {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">MQstore</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="ss25.html">SS 25</a>
+      </nav>
+      <div class="icons">
+        <a href="search.html"><i class="fas fa-search"></i></a>
+        <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+        <a href="account.html"><i class="fas fa-user"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главный баннер -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Коллекция от нашего магазина Осень 2025</h1>
+      <a href="catalog.html" class="btn">Смотреть каталог</a>
+    </div>
+  </section>
+
+  <!-- Категории -->
+  <section class="categories">
+    <div class="container">
+      <h2 class="section-title">Категории товаров</h2>
+      <div class="category-grid">
+        <div class="category">
+          <i class="fas fa-tshirt"></i>
+          <h3>Верхняя одежда</h3>
+        </div>
+        <div class="category">
+          <i class="fas fa-shoe-prints"></i>
+          <h3>Обувь</h3>
+        </div>
+        <div class="category">
+          <i class="fas fa-vest"></i>
+          <h3>Верх</h3>
+        </div>
+        <div class="category">
+          <i class="fas fa-socks"></i>
+          <h3>Низ</h3>
+        </div>
+        <div class="category">
+          <i class="fas fa-shopping-bag"></i>
+          <h3>Аксессуары</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Товары -->
+  <section class="products">
+    <div class="container">
+      <h2 class="section-title">Новинки недавно прибывшие в наш магазин</h2>
+      <div class="product-grid">
+        <div class="product">
+          <img src="photo/paltorick.webp" alt="Пальто женское Rick Owens">
+          <h3>Пальто женское Rick Owens</h3>
+          <p>177 990 ₽</p>
+          <a href="html catalog/Rick owems palto.html" class="btn">Подробнее</a>
+        </div>
+        <div class="product">
+          <img src="photo/drmartin.jpg" alt="Dr.Martens X Mastermind X Bape">
+          <h3>Dr.Martens X Mastermind X Bape</h3>
+          <p>73 990 ₽</p>
+          <a href="html catalog/Dr.martens.html" class="btn">Подробнее</a>
+        </div>
+        <div class="product">
+          <img src="photo/rogimp.jpg" alt="Rick Owens Gimp Zip up">
+          <h3>Rick Owens Gimp Zip up</h3>
+          <p>34 490 ₽</p>
+          <a href="html catalog/Rick owems gimp.html" class="btn">Подробнее</a>
+        </div>
+        <div class="product">
+          <img src="photo/OPMjun.jpg" alt="Undercorer HandBag">
+          <h3>Undercorer Jun Takahashi HandBag</h3>
+          <p>15 990 ₽</p>
+          <a href="html catalog/Undercover.html" class="btn">Подробнее</a>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="catalog.html" class="btn btn-secondary">Смотреть все товары</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- О нас -->
+  <section class="about">
+    <div class="container">
+      <h2 class="section-title">О нашем магазине</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>MQstore — это премиальный магазин одежды, который предлагает эксклюзивные коллекции от ведущих мировых брендов. Мы тщательно отбираем каждый товар, чтобы предложить нашим клиентам только лучшее.</p>
+          <p>Наша миссия — помочь каждому клиенту выразить свою индивидуальность через стиль и качественную одежду. Мы верим, что мода — это не просто одежда, а способ самовыражения.</p>
+          <p>В нашем ассортименте вы найдете одежду, обувь и аксессуары для любого случая — от повседневных образов до особых событий.</p>
+          <a href="html/about.html" class="btn" style="margin-top: 20px;">Узнать больше</a>
+        </div>
+        <div class="about-image">
+          <img src="photo/35fced07-0751-4c90-865a-3ee20b24f78c_096cdcd4-9b06-45d7-ba6c-a0565eb33be0.png" alt="О нашем магазине">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="contact">
+    <div class="container">
+      <h2 class="section-title">Свяжитесь с нами</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h3>Адрес</h3>
+              <p>Шмитовский пр., 15/5, Москва</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h3>Телефон</h3>
+              <p>+7 (916) 325 94 38</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h3>Email</h3>
+              <p>info@mqstore.ru</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h3>Время работы</h3>
+              <p>Пн-Пт: 11:00 - 22:00</p>
+              <p>Сб-Вс: 13:00 - 20:00</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" action="thank-you.html" method="GET">
+          <div class="form-group">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Ваш email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn">Отправить сообщение</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>MQstore</h3>
+          <p>Премиальный магазин одежды с эксклюзивными коллекциями от ведущих мировых брендов.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Категории</h3>
+          <ul>
+            <li><a href="catalog.html?category=outerwear">Верхняя одежда</a></li>
+            <li><a href="catalog.html?category=shoes">Обувь</a></li>
+            <li><a href="catalog.html?category=tops">Верх</a></li>
+            <li><a href="catalog.html?category=bottoms">Низ</a></li>
+            <li><a href="catalog.html?category=accessories">Аксессуары</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Полезные ссылки</h3>
+          <ul>
+            <li><a href="html/about.html">О нас</a></li>
+            <li><a href="html/delivery.html">Доставка и оплата</a></li>
+            <li><a href="html/returns.html">Возврат и обмен</a></li>
+            <li><a href="html/faq.html">Частые вопросы</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Контакты</h3>
+          <ul>
+            <li><a href="tel:+79991234567">+7 (916) 325 94 38</a></li>
+            <li><a href="mailto:info@mqstore.ru">info@mqstore.ru</a></li>
+            <li>Шмитовский пр., 15/5, Москва</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 MQstore. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

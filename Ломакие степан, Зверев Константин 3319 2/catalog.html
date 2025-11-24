@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог одежды | Fashion Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000000;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #000000;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .header-icons i:hover {
+            color: #000000;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .page-title p {
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Catalog Section */
+        .catalog-container {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0 50px;
+        }
+
+        /* Filters */
+        .filters {
+            width: 250px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-option input {
+            accent-color: #000000;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+        }
+
+        .price-range {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .price-input {
+            width: 45%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border 0.3s;
+        }
+
+        .color-option:hover, .color-option.active {
+            border: 2px solid #333;
+        }
+
+        .color-black {
+            background-color: #000;
+        }
+
+        .color-white {
+            background-color: #fff;
+            border: 1px solid #ddd;
+        }
+
+        .color-red {
+            background-color: #000000;
+        }
+
+        .color-blue {
+            background-color: #007bff;
+        }
+
+        .color-green {
+            background-color: #28a745;
+        }
+
+        .color-gray {
+            background-color: #6c757d;
+        }
+
+        /* Products */
+        .products-section {
+            flex: 1;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .products-count {
+            color: #777;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-option {
+            padding: 8px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-option.active {
+            background: #000000;
+            color: #fff;
+            border-color: #000000;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #000000;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .product-action {
+            width: 35px;
+            height: 35px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .product-action:hover {
+            background: #000000;
+            color: #fff;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-category {
+            color: #777;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-weight: 700;
+            font-size: 18px;
+            color: #000000;
+        }
+
+        .old-price {
+            color: #777;
+            text-decoration: line-through;
+            font-size: 14px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #ffc107;
+        }
+
+        .rating-count {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #000000;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 10px;
+        }
+
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            background: #fff;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination-item:hover, .pagination-item.active {
+            background: #000000;
+            color: #fff;
+            border-color: #000000;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            padding: 50px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: #000000;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #000000;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-link:hover {
+            background: #000000;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .catalog-container {
+                flex-direction: column;
+            }
+            
+            .filters {
+                width: 100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-links li {
+                margin-left: 0;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="file:///C:/Users/zvere/OneDrive/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B0%20(6)/index.html" class="logo">MQstore</a>
+            <ul class="nav-links">
+
+            </ul>
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user"></i>
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h1>Каталог одежды</h1>
+            <p>Откройте для себя нашу коллекцию стильной и качественной одежды для любого случая</p>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog">
+        <div class="container catalog-container">
+            <!-- Filters -->
+            <aside class="filters">
+                <div class="filter-section">
+                    <h3 class="filter-title">Категории <i class="fas fa-chevron-down"></i></h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="category1" checked>
+                            <label for="category1">Верхняя одежда</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category2">
+                            <label for="category2">HOODIE</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category3" checked>
+                            <label for="category3">T-SHIRT</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category4">
+                            <label for="category4">JEANS</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="category5">
+                            <label for="category5">Аксессуары</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3 class="filter-title">Цена <i class="fas fa-chevron-down"></i></h3>
+                    <div class="price-range">
+                        <input type="number" class="price-input" placeholder="0" min="0">
+                        <span>-</span>
+                        <input type="number" class="price-input" placeholder="5000" min="0">
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3 class="filter-title">Размер <i class="fas fa-chevron-down"></i></h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="size1">
+                            <label for="size1">XS</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size2" checked>
+                            <label for="size2">S</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size3" checked>
+                            <label for="size3">M</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size4">
+                            <label for="size4">L</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="size5">
+                            <label for="size5">XL</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="filter-section">
+                    <h3 class="filter-title">Бренд <i class="fas fa-chevron-down"></i></h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand1">
+                            <label for="brand1">Prada</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand2" checked>
+                            <label for="brand2">Undercorer</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand3">
+                            <label for="brand3">Rick owens</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand4">
+                            <label for="brand4">mastermind</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="add-to-cart" style="margin-top: 10px;">Применить фильтры</button>
+            </aside>
+
+            <!-- Products -->
+            <div class="products-section">
+                <div class="products-header">
+                    <div class="products-count">Показано 12 из 156 товаров</div>
+                    <div class="sort-options">
+                        <span>Сортировать:</span>
+                        <select class="sort-select">
+                            <option>По популярности</option>
+                            <option>По цене (сначала дешевые)</option>
+                            <option>По цене (сначала дорогие)</option>
+                            <option>По новизне</option>
+                            <option>По рейтингу</option>
+                        </select>
+                        <div class="view-options">
+                            <div class="view-option active"><i class="fas fa-th"></i></div>
+                            <div class="view-option"><i class="fas fa-list"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/1460.webp" alt="Shoes">
+                            <div class="product-badge">Новинка</div>
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Shoes</div>
+                            <h3 class="product-name">Dr.Martens 1460</h3>
+                            <div class="product-price">
+                                <span class="current-price">19 999 ₽</span>
+                                <span class="old-price">26 999 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(24)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/roshoes.png" alt="Белое платье">
+                            <div class="product-badge">-20%</div>
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Shoe</div>
+                            <h3 class="product-name">Converse x Rick Owens DRKSHDW TURBOWPN Mid Top</h3>
+                            <div class="product-price">
+                                <span class="current-price">13 992 ₽</span>
+                                <span class="old-price">17 490 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-count">(18)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/RoJeans.jpg" alt="Jeans">
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Jeans</div>
+                            <h3 class="product-name">Rick Owens DRKSHDW leather jeans ss19</h3>
+                            <div class="product-price">
+                                <span class="current-price">32 999 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-count">(32)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/vetements.png" alt="hoodie">
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">hoodie</div>
+                            <h3 class="product-name">Hoodie vetements SSSR</h3>
+                            <div class="product-price">
+                                <span class="current-price">25 999 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(27)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/alaska.png" alt="Shoe">
+                            <div class="product-badge">Хит продаж</div>
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Winter Shoes</div>
+                            <h3 class="product-name">Balenciaga alaska WINTER</h3>
+                            <div class="product-price">
+                                <span class="current-price">55 499 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-count">(15)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/offshore.jpg" alt="ZIP-HOODIE">
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Zip-hoodie</div>
+                            <h3 class="product-name">Balenciaga offshore ZIP-UP HOODIE pink</h3>
+                            <div class="product-price">
+                                <span class="current-price">29 999 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(21)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/denchikshoe.png" alt="Свитшот">
+                            <div class="product-badge">Распродажа</div>
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Shoes</div>
+                            <h3 class="product-name">NIKE AIR FORCE 1 MID</h3>
+                            <div class="product-price">
+                                <span class="current-price">10 199 ₽</span>
+                                <span class="old-price">14 749 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-count">(19)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="photo/stepamaster.png" alt="Блузка">
+                            <div class="product-actions">
+                                <div class="product-action"><i class="far fa-heart"></i></div>
+                                <div class="product-action"><i class="fas fa-sync-alt"></i></div>
+                                <div class="product-action"><i class="fas fa-search"></i></div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">HOODIE</div>
+                            <h3 class="product-name">Mastermind x NEW ERA HOODIE</h3>
+                            <div class="product-price">
+                                <span class="current-price">15 599 ₽</span>
+                            </div>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-count">(14)</span>
+                            </div>
+                            <button class="add-to-cart">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <div class="pagination-item"><i class="fas fa-chevron-left"></i></div>
+                    <div class="pagination-item active">1</div>
+                    <div class="pagination-item">2</div>
+                    <div class="pagination-item">3</div>
+                    <div class="pagination-item">4</div>
+                    <div class="pagination-item">5</div>
+                    <div class="pagination-item"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат и обмен</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 MQstore. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Добавляем функциональность для фильтров
+        document.querySelectorAll('.filter-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const options = title.nextElementSibling;
+                options.style.display = options.style.display === 'none' ? 'block' : 'none';
+                const icon = title.querySelector('i');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+
+        // Добавляем функциональность для выбора цвета
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document
